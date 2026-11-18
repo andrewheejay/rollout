@@ -1,0 +1,31 @@
+CHANNEL NAME
+
+Hidden State
+
+
+DESCRIPTION (if the channel covers AI in general)
+
+Hidden State explains the ideas that shape AI, one at a time, in about five minutes each.
+
+Each video takes one essay, paper or argument and works through it with animation: what it claims, what the evidence is, and why it matters.
+
+A hidden state is what a neural network carries inside it, where you can't see. This channel tries to show it.
+
+
+DESCRIPTION (if the channel is about physical AI)
+
+Hidden State explains the ideas behind physical AI, the robots and machines that learn to act in the real world, one idea at a time, in about five minutes each.
+
+Each video takes one essay, paper or argument and works through it with animation: what it claims, what the evidence is, and why it matters.
+
+A hidden state is what a neural network carries inside it, where you can't see. This channel tries to show it.
+
+
+LOOK
+
+Background: black
+Type: Apple SD Gothic Neo, semibold, white
+Signature colour: mint #00DDAA (MINT in raenimgl)
+Mark: nine cells, the middle one lit
+Video titles: the name of the idea, then the claim in plain words
+Thumbnails: a full-bleed picture from the video, white headline top left, one coloured line under it

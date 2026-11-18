@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+
+# manim output
+videos/
+media/
+*.mp4
+*.mov
+*.gif
+
+# macOS
+.DS_Store
+
+# secrets
+.env
+
+# Placeholder narration, remade by `narrate say`
+say-*.mp3
+*.egg-info/
+
+# Speech-recognition model used by `narrate takes`
+.cache/
+
+# Plain-text script for pasting into a voice tool, remade by `narrate script --save`
+script/

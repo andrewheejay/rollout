@@ -1,0 +1,37 @@
+TITLE
+
+The Bitter Lesson: the mistake AI research keeps repeating
+
+
+DESCRIPTION
+
+In 2019, Rich Sutton looked back over seventy years of AI research and drew one conclusion: general methods that leverage computation are ultimately the most effective, and by a large margin. He called it the bitter lesson.
+
+This video walks through his argument and the examples he gives: chess, Go, speech recognition and computer vision.
+
+Read the original essay. It is short:
+http://www.incompleteideas.net/IncIdeas/BitterLesson.html
+
+Chapters
+0:00 Two ways to build AI
+0:32 The argument in one chart
+1:09 Why not do both?
+1:31 Chess
+2:02 Go
+2:51 Speech and vision
+3:37 The pattern
+4:10 Search, learning and the complexity of minds
+4:55 Which ideas to bet on
+
+Credits
+Essay: "The Bitter Lesson" by Rich Sutton, March 13, 2019
+Music: 'Solace' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The toy picture of a "complex mind" and the two curves are my own illustrations of Sutton's argument, not figures from the essay.
+Numbers that are not in the essay:
+- Deep Blue examining about 200 million positions a second: Campbell, Hoane and Hsu, "Deep Blue", Artificial Intelligence, 2002.
+- About 250 legal moves in a Go position against about 35 in chess: Silver et al., "Mastering the game of Go with deep neural networks and tree search", Nature, 2016.
+- AlphaGo beating Lee Sedol 4 to 1: the Google DeepMind Challenge Match, Seoul, March 2016.
+- 4.9 million games of self-play in three days, and the 100 to 0 result: Silver et al., "Mastering the game of Go without human knowledge", Nature, 2017.

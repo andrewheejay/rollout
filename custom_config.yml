@@ -1,0 +1,13 @@
+# Project-wide manimgl settings. manimgl only reads custom_config.yml from the
+# folder it is run in, so new_video.py symlinks this file into each video folder.
+# Every key here overrides manimlib/default_config.yml.
+
+text:
+  # The manimgl fork defaults to "Noto Sans KR", which is not installed on this Mac.
+  # Apple SD Gothic Neo ships with macOS and covers both English and Korean.
+  font: "Apple SD Gothic Neo"
+
+camera:
+  resolution: (1920, 1080)
+  fps: 30
+  background_color: "#000000"

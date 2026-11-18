@@ -1,0 +1,28 @@
+[project]
+name = "rollout"
+version = "0.1.0"
+description = "Explainer animations built with manimgl"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # manimgl imports av but does not declare it
+    "av",
+    "faster-whisper>=1.2.1",
+    "manimgl",
+    "raenimgl",
+]
+
+[project.scripts]
+narrate = "narration:main"
+
+# The project installs one module, narration.py, so scene files in src/<video>/ can
+# import it and the `narrate` command works from any folder.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["narration"]
+
+[tool.uv.sources]
+manimgl = { git = "https://github.com/CodingVillainKor/manimgl" }
+raenimgl = { git = "https://github.com/CodingVillainKor/raenimgl.git" }
