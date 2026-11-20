@@ -1,0 +1,45 @@
+TITLE
+
+Why a 99% accurate robot still crashes: DAgger, explained
+
+
+DESCRIPTION
+
+Train a network to copy a good driver, and it can pick the driver's steering 99 times out of 100 and still drive off the road. Every small mistake puts it somewhere the driver never was, where it has nothing to copy, so its errors compound. In 2011, Stéphane Ross, Geoffrey Gordon and Drew Bagnell at Carnegie Mellon published a fix that fits in a few lines: DAgger, short for Dataset Aggregation. Let the learner drive, ask the expert what to do in the places it ends up, and train on everything collected so far.
+
+This video covers behaviour cloning, Dean Pomerleau's ALVINN and its recovery problem, why mistakes can grow with the square of a task's length, how DAgger works, its results in Super Tux Kart and Super Mario Bros., and the catch.
+
+Read more:
+Ross, Gordon & Bagnell, "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning" (AISTATS 2011): https://arxiv.org/abs/1011.0686
+Ross & Bagnell, "Efficient Reductions for Imitation Learning" (AISTATS 2010): https://proceedings.mlr.press/v9/ross10a.html
+Pomerleau, "Efficient Training of Artificial Neural Networks for Autonomous Navigation" (Neural Computation, 1991): https://publications.ri.cmu.edu/efficient-training-of-artificial-neural-networks-for-autonomous-navigation/
+Kelly, Sidrane, Driggs-Campbell & Kochenderfer, "HG-DAgger: Interactive Imitation Learning with Human Experts": https://arxiv.org/abs/1810.02890
+
+Chapters
+0:00 99% right, still off the road
+0:41 Behaviour cloning and ALVINN
+1:19 The recovery problem
+2:00 Errors compound
+2:34 T squared times epsilon
+3:20 More data doesn't help
+3:59 How DAgger works
+4:50 Why it works
+5:23 Results: Super Tux Kart and Mario
+5:48 The catch, and what came after
+
+Credits
+Stéphane Ross, Geoffrey J. Gordon, J. Andrew Bagnell, AISTATS 2011
+Dean A. Pomerleau, Neural Computation 3:1 (1991), pp. 88–97
+Music: 'Borealis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The road, the 99-out-of-100 copy, the 1% slip example, the robot arm and the game pictures are my own illustrations, not figures or footage from the papers.
+Sources for the rest:
+- ALVINN: Pomerleau (1991) describes a 30x32 input "retina", training "in under 5 minutes" by watching a human driver, and each image "laterally shifted in software to create 14 additional images" (7 to the left, 7 to the right, in 0.25 m steps) with the steering corrected for each. The quotation is from section 3.2. ALVINN itself was first described in 1989, trained on simulated road images; training by watching a person drive comes from the 1991 paper, hence "around 1990".
+- The 37 out of 100: if each step has a 1% chance of a slip and every step after a slip goes wrong, the expected number of wrong steps is the sum over t = 1..100 of 1 − 0.99^t, about 37.2. With a fresh 1% chance at every step it is 1.
+- T²ε: Ross & Bagnell (2010), Theorem 2.1, restated in Ross et al. (2011): a policy wrong with probability ε on the expert's own states can incur a cost of up to T²ε over T steps, and the bound is tight.
+- DAgger's guarantee: Ross et al. (2011), Theorem 3.2, J(π̂) ≤ J(π*) + uTε_N + O(1): linear in T, where u bounds how much one wrong action (then following the expert) can add to the cost, and ε_N is the training loss of the best policy in hindsight.
+- Super Tux Kart (section 5.1): steering from the LAB colour values of a 25x19 resized screen image, copying a human expert; one lap, about 1,000 examples, per round. Plain supervised learning "does not improve as more data is collected"; DAgger "almost never falls off the track" after 5 rounds and "never falls off the track after 15". The falls-per-lap chart shows the shape of the paper's Figure 2, not its values.
+- Super Mario Bros. (section 5.2): the expert is "a near-optimal planning algorithm that has full access to the game's internal state". The stuck-against-an-obstacle explanation is the paper's. DAgger outperformed SMILe and SEARN as well as plain supervised learning.
+- Labels without the wheel, and taking over: Kelly et al. argue that asking an expert for labels while they are not in control "is likely to degrade the quality of the collected labels", and in HG-DAgger the expert takes control when they judge it necessary, with those takeovers used as training data.
