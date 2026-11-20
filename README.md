@@ -81,6 +81,7 @@ Run these from the video's folder:
 ```bash
 uv run narrate script                 # the numbered script, with audio lengths
 uv run narrate script --save          # the same as plain text in script/, to paste into a voice tool
+uv run narrate check                  # every self.until("words") cue quotes words of its own line
 uv run narrate takes                  # cut long takes in audio/takes/ into one file per line
 uv run narrate say                    # robotic placeholder for lines with no audio
 uv run narrate elevenlabs --dry-run   # which lines would be sent, and how many characters
@@ -99,7 +100,8 @@ self.play(Write(tree), run_time=self.left())   # self.left(): seconds of the lin
 ```
 
 `self.voice()` is the length of the whole line and `self.until(0.5)` waits for its
-halfway point. Lines cut by `narrate takes` know when each word is spoken; for other
+halfway point. `self.time_to("words")` is the number of seconds until those words, for
+an animation that should end on them: `run_time=self.time_to("Nobody ever")`. Lines cut by `narrate takes` know when each word is spoken; for other
 audio the place is estimated from the text.
 
 Audio lives in `audio/<clip>/`. For each beat the first of these wins:

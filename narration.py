@@ -209,18 +209,26 @@ class Narrated:
         audio the place is estimated from where the words sit in the text.
         self.until(0.6) waits for the point 60% through the line.
         """
+        self._narration_wait(self.time_to(moment, lead))
+
+    def time_to(self, moment, lead: float = 0.15) -> float:
+        """Seconds from now until self.until(moment) would return, 0 if already past.
+
+        Sizes an animation so that it ends on a cue:
+        self.play(FadeIn(grid), run_time=self.time_to("Nobody ever")).
+        """
         self._narration_cue()
         state = self._narration
         if not state.log:
-            return
+            return 0.0
         entry = state.log[-1]
         if not isinstance(moment, str):
             at = moment * entry["audio"]
         elif entry["audio"]:
             at = place(entry["text"], moment, state.audio, entry["audio"]) - lead
         else:
-            return
-        self._narration_wait(entry["start"] + at - self._narration_time())
+            return 0.0
+        return max(entry["start"] + at - self._narration_time(), 0.0)
 
     def _narration_state(self):
         state = self.__dict__.get("_narration")
@@ -412,6 +420,32 @@ def save_script(scene_file: Path, clips: dict[str, list[Beat]], limit: int):
         path = folder / f"part{number}.txt"
         path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
         print(f"{path}  {len(path.read_text(encoding='utf-8'))} characters")
+
+
+CUE = re.compile(r"""self\.(?:until|time_to)\(\s*(["'])(.+?)\1""")
+
+
+def check_cues(scene_file: Path, clips: dict[str, list[Beat]]) -> int:
+    """Every self.until("words") / self.time_to("words") must quote words of its own line.
+
+    Catches a cue left behind by an edit to the narration before a render trips on it.
+    """
+    lines = scene_file.read_text(encoding="utf-8").splitlines()
+    starts = sorted((beat.line, beat) for beats in clips.values() for beat in beats)
+    bad = 0
+    for number, raw in enumerate(lines, start=1):
+        for match in CUE.finditer(raw):
+            phrase = match[2]
+            owner = next((beat for line, beat in reversed(starts) if line <= number), None)
+            if owner is None:
+                continue  # above the first beat, e.g. a docstring
+            words, wanted = spoken(owner.text), spoken(phrase)
+            found = any(words[k : k + len(wanted)] == wanted for k in range(len(words) - len(wanted) + 1))
+            if not found:
+                bad += 1
+                print(f'line {number}: until("{phrase}") is not in {owner.label}: "{owner.text}"')
+    print(f"cues: {'all found' if not bad else f'{bad} not found'}")
+    return 1 if bad else 0
 
 
 def say_voice() -> str | None:
@@ -682,6 +716,18 @@ def cut_takes(scene_file: Path, clips: dict[str, list[Beat]], model_name: str):
             said = [(word, onset(begins, ends)) for word, begins, ends in words if start <= begins < end]
             # Trim the silence at both ends, leaving a breath of room around the voice
             voiced = np.flatnonzero(~quiet[int(start * 100) : int(end * 100)])
+            # A generated take can end with a stray burst after the last word: a click,
+            # or the first sound of the next line. A short sound after a pause, with no
+            # word heard in it, is left out rather than kept as the end of the line.
+            last_word = max((begins for _, begins in said), default=start) - start
+            while len(voiced) > 1:
+                pauses = np.flatnonzero(np.diff(voiced) > 25)  # silences over 0.25s
+                if not len(pauses):
+                    break
+                tail = voiced[pauses[-1] + 1 :]
+                if len(tail) > 15 or tail[0] / 100 <= last_word + 0.1:
+                    break  # over 0.15s of sound, or a word starts in it: real speech
+                voiced = voiced[: pauses[-1] + 1]
             if len(voiced):
                 start, end = start + max(voiced[0] / 100 - 0.06, 0), min(start + voiced[-1] / 100 + 0.15, end)
             out = scene_file.parent / "audio" / beat.clip / f"{beat.number:02d}.flac"
@@ -759,6 +805,9 @@ def find_music(scene_file: Path) -> Path | None:
 
 
 def join(scene_file: Path, clips: dict[str, list[Beat]], name: str, music: Path | None = None, folder: str = "videos"):
+    if name in clips:
+        # The joined video would be written over the clip it is made from
+        raise SystemExit(f"join: '{name}' is also the name of a clip in {scene_file.name}. Pass another --name.")
     videos = (scene_file.parent / folder).resolve()
     order = [clip for clip in clips if (videos / f"{clip}.mp4").exists()]
     absent = [clip for clip, beats in clips.items() if beats and clip not in order]
@@ -868,6 +917,8 @@ def main(argv=None) -> int:
     script.add_argument("--save", action="store_true", help="write it as plain text files in script/ to paste into a voice tool")
     script.add_argument("--limit", type=int, default=3000, help="most characters per saved file (default: 3000)")
 
+    commands.add_parser("check", help="check that every self.until(\"words\") cue quotes words of its own line")
+
     say = commands.add_parser("say", help="placeholder voice for lines that have no audio (macOS `say`)")
     say.add_argument("clips", nargs="*", help="clips to do (default: all)")
     say.add_argument("--voice", help="a voice from `say -v '?'`")
@@ -906,6 +957,8 @@ def main(argv=None) -> int:
         save_script(scene_file, clips, args.limit)
     elif args.command == "script":
         print_script(scene_file, clips)
+    elif args.command == "check":
+        return check_cues(scene_file, clips)
     elif args.command == "say":
         make_say(scene_file, selected(clips, args.clips), args.voice, args.rate, args.force)
     elif args.command == "elevenlabs":
