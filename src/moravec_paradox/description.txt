@@ -1,0 +1,46 @@
+TITLE
+
+Moravec's Paradox: why robots find the easy things hard
+
+
+DESCRIPTION
+
+In 1997 a computer beat the world chess champion, but a person still had to move the pieces for it. In 1988 the roboticist Hans Moravec had already put his finger on why: it is comparatively easy to make computers perform like adults on intelligence tests or at checkers, and difficult or impossible to give them the skills of a one-year-old when it comes to perception and mobility.
+
+This video walks through Moravec's paradox: the evidence for it, Moravec's own explanation from evolution, Rodney Brooks' answer in "Elephants Don't Play Chess", and why it still holds for robots today.
+
+Read more:
+Rodney Brooks, "Elephants Don't Play Chess" (1990): https://people.csail.mit.edu/brooks/papers/elephants.pdf
+Hans Moravec, "Mind Children: The Future of Robot and Human Intelligence" (Harvard University Press, 1988)
+
+Chapters
+0:00 Chess was the easy part
+0:49 Two lists
+1:33 Moravec's own robot
+2:01 A billion years of practice
+2:46 Why nobody noticed
+3:21 Chess against a kitchen
+3:52 Elephants don't play chess
+4:49 Nearly forty years later
+
+Credits
+Hans Moravec, Mind Children (1988), pp. 15–16
+Rodney Brooks, "Elephants Don't Play Chess", Robotics and Autonomous Systems 6 (1990) 3–15
+Music: 'Permafrost' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The iceberg, the kitchen picture and the hundred-metre track are my own illustrations, not figures from Moravec or Brooks.
+Sources for the rest:
+- Deep Blue's moves were made on the board by members of the IBM team, who took turns at it.
+- The Stanford Cart: Moravec, "Obstacle Avoidance and Navigation in the Real World by a Seeing Robot Rover", PhD thesis, Stanford, 1980 ("moves about one meter every ten to fifteen minutes"; the 1979 room crossing took about five hours).
+- Backgammon: Hans Berliner's BKG 9.8 beat Luigi Villa 7-1 in Monte Carlo in July 1979, an exhibition match the day after Villa won the world championship. Berliner, Artificial Intelligence 14 (1980).
+- Proofs in logic: Newell, Shaw and Simon's Logic Theorist (1956-57) proved 38 of the first 52 theorems in chapter 2 of Principia Mathematica.
+- Freshman calculus: James Slagle's SAINT (MIT, 1961) solved 52 of 54 problems from MIT freshman calculus exams.
+- Faces: Taigman et al., "DeepFace", CVPR 2014: 97.35% on Labeled Faces in the Wild, against 97.53% for people shown the same cropped faces.
+- The quotation about minds: Marvin Minsky, The Society of Mind (1986), section 2.5.
+- Sense, model, plan, act: Brooks' description of the approach he argued against, in "A Robust Layered Control System for a Mobile Robot" (1986) and "Intelligence Without Reason" (1991).
+- Genghis: described in "Elephants Don't Play Chess", section 4.4, as a 1 kg six-legged robot that walks over rough terrain with no central model, not even one for each leg.
+- The bar exam: GPT-4 Technical Report (2023), a simulated Uniform Bar Exam. The maths olympiad: Google DeepMind (officially graded) and OpenAI both reported gold-medal-level scores at IMO 2025.
+- The track: the oldest known fossil eyes are about 530 million years old. Writing (about 5,200 years) comes to about 1 mm of a 100 m track, our species (about 300,000 years) to about 6 cm, and calculus (about 360 years) to about 0.07 mm, the width of a typical human hair.
+- Steven Pinker, The Language Instinct (1994).
