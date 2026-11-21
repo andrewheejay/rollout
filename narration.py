@@ -185,6 +185,9 @@ class Narrated:
     def tear_down(self):
         self._narration_finish()
         super().tear_down()
+        cues = self.__dict__.get("_narration_cues")
+        if cues:
+            cues[0].write_text(json.dumps(cues[1], indent=1), encoding="utf-8")
 
     # Pacing a beat by its line. All three start the line if it has not begun, and
     # do nothing useful, harmlessly, when the beat has no audio.
@@ -342,8 +345,9 @@ class Narrated:
         held = sum(entry["hold"] for entry in state.log)
         print(f"  {total:.1f}s in all, {held:.1f}s of it holding a finished frame for the voice")
 
-        cues = Path(self.file_writer.get_movie_file_path()).parent / f"{clip}.cues.json"
-        cues.write_text(json.dumps(state.log, indent=1), encoding="utf-8")
+        # Written by tear_down once the movie is finished: `narrate join` trusts a cue file
+        # only if it is no older than its mp4, and finishing a long clip can take a while
+        self._narration_cues = Path(self.file_writer.get_movie_file_path()).parent / f"{clip}.cues.json", state.log
 
 
 # --------------------------------------------------------------------------- command
@@ -684,11 +688,29 @@ def cut_takes(scene_file: Path, clips: dict[str, list[Beat]], model_name: str):
         # stray sentence. Speech outside the first and last line is left out, unless
         # it is no more than the words of that line that went unrecognised.
         first, last = lines[0], lines[-1]
-        unheard_before = min(k for k, (i, _) in enumerate(script) if i == first)
-        unheard_before = min(a for a, (i, _) in enumerate(script) if i == first and a in matched) - unheard_before
-        unheard_after = max(k for k, (i, _) in enumerate(script) if i == last)
-        unheard_after -= max(a for a, (i, _) in enumerate(script) if i == last and a in matched)
+        line_start = min(k for k, (i, _) in enumerate(script) if i == first)
+        line_end = max(k for k, (i, _) in enumerate(script) if i == last)
+        first_heard = min(a for a, (i, _) in enumerate(script) if i == first and a in matched)
+        last_heard = max(a for a, (i, _) in enumerate(script) if i == last and a in matched)
         opening, closing = min(heard[first]), max(heard[last])
+
+        def own(unheard: list[str], nearby: list[str]) -> int:
+            """How many transcript words next to a line are that line's unrecognised words.
+            Letters are counted, not words: Whisper splits names ("EgoSwarm" as "ego swarm")."""
+            budget, count = (sum(map(len, unheard)) + 2 if unheard else 0), 0
+            for word in nearby:
+                budget -= len(word)
+                if budget < 0:
+                    break
+                count += 1
+            return count
+
+        unheard_before = own(
+            [word for _, word in script[line_start:first_heard]], [words[k][0] for k in range(opening - 1, -1, -1)]
+        )
+        unheard_after = own(
+            [word for _, word in script[last_heard + 1 : line_end + 1]], [words[k][0] for k in range(closing + 1, len(words))]
+        )
         def onset(begins: float, ends: float) -> float:
             """Start of a word, moved past any pause Whisper counted as part of it."""
             f, last = int(begins * 100), min(int(ends * 100), frames - 1)
@@ -698,11 +720,11 @@ def cut_takes(scene_file: Path, clips: dict[str, list[Beat]], model_name: str):
 
         cuts = [0.0]
         if opening > unheard_before:
-            cuts = [pause(words[opening - unheard_before - 1][1], words[opening][2])]
+            cuts = [pause(words[opening - unheard_before - 1][1], words[opening - unheard_before][2])]
         for i, j in zip(lines, lines[1:]):
             cuts.append(pause(words[max(heard[i])][1], words[min(heard[j])][2]))
         if len(words) - 1 - closing > unheard_after:
-            cuts.append(pause(words[closing][1], words[closing + unheard_after + 1][2]))
+            cuts.append(pause(words[closing + unheard_after][1], words[closing + unheard_after + 1][2]))
         else:
             cuts.append(frames / 100)
 
@@ -879,7 +901,9 @@ def join(scene_file: Path, clips: dict[str, list[Beat]], name: str, music: Path 
         length = duration(videos / f"{clip}.mp4")
         print(f"{clip:16}{clock(offset):>8}{length:7.1f}s")
         cues = videos / f"{clip}.cues.json"
-        if cues.exists() and cues.stat().st_mtime >= (videos / f"{clip}.mp4").stat().st_mtime - 5:
+        # A cue file older than its mp4 is from an earlier render. Clips rendered before cue
+        # files were written after the movie can trail it by several seconds under load.
+        if cues.exists() and cues.stat().st_mtime >= (videos / f"{clip}.mp4").stat().st_mtime - 60:
             for cue in json.loads(cues.read_text(encoding="utf-8")):
                 if not cue["audio"]:
                     continue
