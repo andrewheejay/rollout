@@ -36,6 +36,17 @@ cd src/softmax1
 uv run manimgl main.py intro     # opens the preview window
 ```
 
+Videos for the channel live in `src/<name>/`. Videos in `src/Duet/` are study videos
+for understanding papers for work. They are not for YouTube, so they have no thumbnail,
+description or music, and they are not in `ROADMAP.md`. Start one with
+`uv run new_video.py <name> --duet`, which creates `src/Duet/<name>/`.
+
+| Folder | Paper |
+|---|---|
+| `src/Duet/assembly` | You, Ji, Yang & Liu (ICAC 2022): task graphs for two-person assembly |
+| `src/Duet/cocarry_1`, `cocarry_2` | CoCarry (arXiv 2610.32460): dual-humanoid carrying |
+| `src/Duet/egoswarm_1`, `_2`, `_3` | EgoSwarm (arXiv 2611.20100): multi-robot VLA from egocentric data |
+
 Always run `manimgl` from inside the video's folder: assets and `custom_config.yml`
 are looked up relative to it, and renders land in its `videos/` folder.
 

@@ -1,6 +1,6 @@
 """Start a new video: creates src/<name>/main.py with a starter scene.
 
-Usage:  uv run new_video.py <name>
+Usage:  uv run new_video.py <name> [--duet]
 """
 
 import argparse
@@ -36,13 +36,16 @@ class intro(Narrated, InteractiveScene, Scene2D):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("name", help="folder name, e.g. softmax1")
-    name = parser.parse_args().name
+    parser.add_argument("--duet", action="store_true",
+                        help="put it in src/Duet/ (paper-study videos for work, not the channel)")
+    args = parser.parse_args()
+    name = args.name
 
     if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
         print("Name may only contain letters, digits, '_' and '-'.")
         return 1
 
-    video_dir = ROOT / "src" / name
+    video_dir = ROOT / "src" / ("Duet" if args.duet else "") / name
     if video_dir.exists():
         print(f"{video_dir.relative_to(ROOT)} already exists.")
         return 1
@@ -55,8 +58,9 @@ def main() -> int:
     if config.exists():
         os.symlink(os.path.relpath(config, video_dir), video_dir / "custom_config.yml")
 
-    print(f"Created src/{name}/main.py")
-    print(f"  cd src/{name} && uv run manimgl main.py intro")
+    rel = video_dir.relative_to(ROOT)
+    print(f"Created {rel}/main.py")
+    print(f"  cd {rel} && uv run manimgl main.py intro")
     return 0
 
 
