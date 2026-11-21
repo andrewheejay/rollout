@@ -10,7 +10,7 @@ series gets planned; if not, it ends with these. The order can still change alon
 | 1 | The Bitter Lesson (Sutton, 2019) | Two pages that frame the whole field: scale beats cleverness | "The essay every robotics lab argues about" | made, `src/bitter_lesson` |
 | 2 | Moravec's paradox (Moravec, 1988; Brooks, "Elephants Don't Play Chess", 1990) | What a one-year-old does without thinking is harder for a machine than chess | "Chess was the easy part" | posted 2026-11-19, `src/moravec_paradox` |
 | 3 | DAgger (2011) | The core flaw of learning by copying | "Why a 99% accurate robot still crashes" | scheduled 2026-11-20 11:00, `src/dagger` |
-| 4 | ACT / ALOHA (2023) | Cheap hardware plus action chunking started the current wave | "The $20k robot that changed the field" | |
+| 4 | ACT / ALOHA (2023) | Cheap hardware plus action chunking started the current wave | "The $20k robot that changed the field" | draft for review, `src/aloha` |
 | | **Arc 2: The modern recipe** | | | |
 | 5 | Diffusion Policy (2023) | The default way robots pick actions today | "Robots now plan the way image generators draw" | |
 | 6 | RT-2 (2023) | The moment a language model became a robot brain | "What if actions were just words?" | |

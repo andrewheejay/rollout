@@ -1,0 +1,52 @@
+TITLE
+
+How a $20k robot learned millimetre precision: ALOHA and ACT, explained
+
+
+DESCRIPTION
+
+In 2023, Tony Zhao, Vikash Kumar, Sergey Levine and Chelsea Finn built a two-armed robot from off-the-shelf parts for under $20,000, and taught it to slot a battery into a TV remote, open a condiment cup and put a shoe on a foot, from about ten minutes of demonstrations per task. On their spec sheet, the arms are only accurate to 5–8 mm. The precision comes from learning: ALOHA, a cheap leader-follower rig for recording demonstrations, and ACT (Action Chunking with Transformers), a policy that predicts the next two seconds of motion at a time.
+
+This video covers how ALOHA's leader and follower arms work, why plain behaviour cloning struggles with fine manipulation (compounding errors, and people pausing), action chunking, temporal ensembling, the "style" variable of the conditional VAE, the results on six real tasks, the limits, and what came after: Mobile ALOHA, ALOHA 2, LeRobot, Diffusion Policy and π0.
+
+Read more:
+Zhao, Kumar, Levine & Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware" (2023): https://arxiv.org/abs/2304.13705
+Project page, with videos of every task: https://tonyzhaozh.github.io/aloha/
+Fu, Zhao & Finn, "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation" (2024): https://arxiv.org/abs/2401.02117
+ALOHA 2: https://aloha-2.github.io/
+LeRobot: https://github.com/huggingface/lerobot
+Chi et al., "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" (2023): https://arxiv.org/abs/2303.04137
+Black et al., "π0: A Vision-Language-Action Flow Model for General Robot Control" (2024): https://arxiv.org/abs/2410.24164
+Our video on DAgger and compounding error: https://youtu.be/6rqhPCyMdvI
+
+Chapters
+0:00 A $20k robot with millimetre precision
+1:04 How ALOHA records demonstrations
+2:01 Why copying struggles: drift and pauses
+3:01 Action chunking
+3:58 Temporal ensembling
+4:27 The style variable (CVAE)
+5:12 Results on six real tasks
+5:47 The limits, and what came after
+
+Credits
+Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn (Stanford, UC Berkeley, Meta), 2023
+Music: 'Shadows and Dust' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The arms, the remote, the drift, velcro and jolt plots, and the hand-off dots are my own illustrations, not figures or footage from the papers. Sections and tables refer to arXiv 2304.13705v1.
+- Cost: under $20k for the whole system (Fig. 1); $18k, or $20k with cameras (App. A). Follower arms (ViperX) about $5,600 each, leader arms (WidowX) $3,300 (Sec. III). The $400,000 is the authors' estimate for the Shadow Teleoperation System (App. A).
+- 5–8 mm: the ViperX's listed accuracy; its repeatability is 1 mm (Sec. III).
+- Leader and follower: joint-space mapping at 50 Hz, and inverse kinematics failing near singularities (Sec. III). The zip tie, RAM and ping-pong skills and "5-10x the budget" are also from Sec. III.
+- Data: 50 demonstrations per task (100 for Thread Velcro), each 8–14 seconds, "around 10-20 minutes of data for each task" (Sec. V-B).
+- Velcro: a 3 mm × 25 mm loop; "a few millimeters of error during the first grasp" can give "more than a 10mm deviation in the insertion phase" (Sec. V-A).
+- 500 decisions is my example: 10 seconds at 50 per second. The paper's episodes are 400–700 steps.
+- Pauses: Sec. IV-A; earlier methods "can pause indefinitely for certain states" (Sec. V-C).
+- Results over 25 trials each: Slot Battery 96%, Put On Shoe 92%, Slide Ziploc 88%, Open Cup 84%, Prep Tape 64%, Thread Velcro 20% (Tables I, II). BC-ConvMLP, BeT, RT-1 and VINN scored 0% wherever they were compared.
+- Chunking: chunk size 100, "a k-fold reduction in the effective horizon" (Sec. IV-A); 1% at k = 1 to 44% at k = 100 in simulation (Sec. VI-A). The chart's curves are traced by eye from Fig. 8(a).
+- Temporal ensemble: weights w_i = exp(−m·i), w_0 the oldest (Sec. IV-A). The picture uses chunks of 4 for legibility.
+- Style variable: 32 numbers, set to zero at test time (Sec. IV-B); without it, success on human data fell from 35.3% to 2% (Sec. VI-B).
+- About 80M parameters, about 5 hours on one RTX 2080 Ti, trained from scratch per task (Sec. IV-C).
+- Mobile ALOHA: "$32k including onboard power and compute"; Call Elevator 95%, Cook Shrimp 40% (Fu et al.).
+- ALOHA 2's hardware is open source. LeRobot includes ACT. Diffusion Policy predicts a sequence of actions; π0 predicts "an action chunk of future actions (we use H=50)".
