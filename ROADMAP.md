@@ -7,13 +7,13 @@ series gets planned; if not, it ends with these. The order can still change alon
 | # | Paper | Why it earns a video | Hook | Status |
 |---|---|---|---|---|
 | | **Arc 1: Why robots are hard** | | | |
-| 1 | The Bitter Lesson (Sutton, 2019) | Two pages that frame the whole field: scale beats cleverness | "The essay every robotics lab argues about" | made, `src/bitter_lesson` |
+| 1 | The Bitter Lesson (Sutton, 2019) | Two pages that frame the whole field: scale beats cleverness | "The essay every robotics lab argues about" | posted 2026-11-18, `src/bitter_lesson` |
 | 2 | Moravec's paradox (Moravec, 1988; Brooks, "Elephants Don't Play Chess", 1990) | What a one-year-old does without thinking is harder for a machine than chess | "Chess was the easy part" | posted 2026-11-19, `src/moravec_paradox` |
-| 3 | DAgger (2011) | The core flaw of learning by copying | "Why a 99% accurate robot still crashes" | scheduled 2026-11-20 11:00, `src/dagger` |
-| 4 | ACT / ALOHA (2023) | Cheap hardware plus action chunking started the current wave | "The $20k robot that changed the field" | draft for review, `src/aloha` |
+| 3 | DAgger (2011) | The core flaw of learning by copying | "Why a 99% accurate robot still crashes" | posted 2026-11-20, `src/dagger` |
+| 4 | ACT / ALOHA (2023) | Cheap hardware plus action chunking started the current wave | "The $20k robot that changed the field" | uploaded by 2026-11-22, `src/aloha` |
 | | **Arc 2: The modern recipe** | | | |
-| 5 | Diffusion Policy (2023) | The default way robots pick actions today | "Robots now plan the way image generators draw" | |
-| 6 | RT-2 (2023) | The moment a language model became a robot brain | "What if actions were just words?" | |
+| 5 | Diffusion Policy (2023) | The default way robots pick actions today | "Robots now plan the way image generators draw" | uploaded by 2026-11-22, `src/diffusion_policy` |
+| 6 | RT-2 (2023) | The moment a language model became a robot brain | "What if actions were just words?" | uploaded by 2026-11-22, `src/rt2` |
 | 7 | π0 (2024) | The template that frontier labs build on | "One model, many robots" | |
 | | **Arc 3: The data problem** | | | |
 | 8 | GR00T N1 (2025) | The data pyramid is the best one-slide map of robot data | "Robots have no internet to learn from" | |

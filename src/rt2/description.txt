@@ -1,0 +1,50 @@
+TITLE
+
+What if robot moves were just words? RT-2, explained
+
+
+DESCRIPTION
+
+Language models have read much of the internet, but robots learn mostly from their own demonstrations, which are slow and costly to collect. In 2023, a team at Google DeepMind tried a simple fix: take a vision-language model, a network that answers questions about pictures, and train it to answer in robot moves, written as short strings of numbers. They called it RT-2, and named the kind of model it is a vision-language-action model, or VLA. On objects, backgrounds and rooms the robot had never seen, it succeeded 62% of the time, against 32% for RT-1, the team's previous model.
+
+This video covers how text and pictures become tokens, how a robot move becomes eight numbers, the two ways the team gave those numbers tokens, co-fine-tuning on robot and web data together, the rule that keeps the robot answering in moves, why a 55-billion-parameter model ran in the cloud, the results on seen and unseen tasks, the instructions no demonstration had shown (numbers, symbols, people, Spanish), plans written in words, the limits, and what came after: OpenVLA, π0, Gemini Robotics and GR00T N1.
+
+Read more:
+Brohan et al., "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control" (2023): https://arxiv.org/abs/2307.15818
+Project page, with videos: https://robotics-transformer2.github.io
+Brohan et al., "RT-1: Robotics Transformer for Real-World Control at Scale" (2022): https://arxiv.org/abs/2212.06817
+Open X-Embodiment Collaboration, "Open X-Embodiment: Robotic Learning Datasets and RT-X Models" (2023): https://arxiv.org/abs/2310.08864
+Kim et al., "OpenVLA: An Open-Source Vision-Language-Action Model" (2024): https://arxiv.org/abs/2406.09246
+Black et al., "π0: A Vision-Language-Action Flow Model for General Robot Control" (2024): https://arxiv.org/abs/2410.24164
+Gemini Robotics Team, "Gemini Robotics: Bringing AI into the Physical World" (2025): https://arxiv.org/abs/2503.20020
+NVIDIA, "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots" (2025): https://arxiv.org/abs/2503.14734
+Our video on Diffusion Policy: LINK
+
+Chapters
+0:00 What if actions were just words?
+0:52 Turning a move into tokens
+1:57 Training on robot data and the web
+2:45 Too big for the robot
+3:03 Results on things never seen
+3:29 Requests no demonstration showed
+4:07 Writing a plan first
+4:24 The limits, and what came after
+
+Credits
+Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen Chebotar, Xi Chen, Krzysztof Choromanski and 48 more (Google DeepMind), 2023
+Music: 'Memories of Stone' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The tables, robots and charts are my own illustrations, not figures from the paper. The number strings on screen are real RT-2 outputs printed in the paper (Fig. 7, Sec. 4.4). Sections and tables refer to arXiv 2307.15818v1.
+- A move: a stop flag, 3 position changes, 3 rotation changes and the gripper. The 7 smooth values get 256 bins each (Sec. 3.2). PaLI-X has a token for every integer up to 1000; in PaLM-E the 256 least-used tokens were overwritten. No new parameters (Sec. 1).
+- Prompt: "Q: what action should the robot take to [task instruction]? A:". Asked for an action, the model may only produce action tokens (Sec. 3.2).
+- Robot data from RT-1: 13 robots, 17 months, an office kitchen (Sec. 4). Robot data is about 50% of the training mix for RT-2-PaLI-X, about 66% for RT-2-PaLM-E (App. B).
+- The web data is mostly WebLI: about 10B image-text pairs in 109 languages, filtered to the best 1B (App. B).
+- Unseen-task averages by training recipe (Table 6): 5B from scratch 9%, robot data only 42%, co-fine-tuned 44%; 55B robot data only 52%, co-fine-tuned 63%.
+- Largest model 55B, run on a multi-TPU cloud service at 1 to 3 Hz; the 5B model about 5 Hz (Sec. 3.3). RT-1 has 35M parameters (Sec. 4).
+- Seen tasks (Table 4): RT-1 92%, RT-2-PaLI-X-55B 91%, RT-2-PaLM-E-12B 93%. Unseen average: R3M 12%, VC-1 10%, RT-1 32%, MOO 35%, both RT-2 62%. About 6,000 trials in all.
+- Emergent tests, average (Table 5): VC-1 11%, RT-1 17%, RT-2-PaLM-E 40%, RT-2-PaLI-X 60%. On-screen instructions are quoted from Sec. 4.2 and App. F.
+- Plans in words: the PaLM-E version, fine-tuned a few hundred steps more (Sec. 4.4). The energy drink example is from the abstract.
+- Limits: Sec. 5 and App. G, which lists grasping by a handle and wiping with a towel.
+- OpenVLA beat RT-2-X, a 55B RT-2 trained on Open X-Embodiment data, by 16.5 points across 29 tasks with 7x fewer parameters, using the same 256-bin action tokens. π0 adds an action expert trained with flow matching. Gemini Robotics and GR00T N1 call themselves VLAs.

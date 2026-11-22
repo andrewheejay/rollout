@@ -1,0 +1,53 @@
+TITLE
+
+Robots that draw their moves out of noise: Diffusion Policy, explained
+
+
+DESCRIPTION
+
+Image generators start every picture as pure static and take the noise away, step by step. In 2023, researchers at Columbia, Toyota Research Institute and MIT used the same process to choose what a robot does next. Diffusion Policy starts from random points and cleans them up into a plan, the next sixteen positions of the robot, all at once. On the paper's simulated benchmarks its success rates were on average 46.9% higher than the best earlier method's, and on a real arm pushing a T-shaped block it succeeded 19 times in 20.
+
+This video covers why copying people is hard when there is more than one right way to act (a network trained to be close to every demonstration lands on their average), the earlier workarounds (mixtures of Gaussians, bins, implicit behaviour cloning), how a diffusion model is trained and how it draws, how camera frames steer each denoising step, why a plan drawn as one piece commits to one side, re-planning every eight moves, the DDIM shortcut, the real-robot results and perturbation tests, the limits, and what came after: UMI, Octo, π0 and GR00T N1.
+
+Read more:
+Chi et al., "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" (2023, extended 2024): https://arxiv.org/abs/2303.04137
+Project page, with videos: https://diffusion-policy.cs.columbia.edu
+Code: https://github.com/real-stanford/diffusion_policy
+Ho, Jain & Abbeel, "Denoising Diffusion Probabilistic Models" (2020): https://arxiv.org/abs/2006.11239
+Song, Meng & Ermon, "Denoising Diffusion Implicit Models" (2021): https://arxiv.org/abs/2010.02502
+Florence et al., "Implicit Behavioral Cloning" (2021): https://arxiv.org/abs/2109.00137
+Chi et al., "Universal Manipulation Interface" (2024): https://arxiv.org/abs/2402.10329
+Octo Model Team, "Octo: An Open-Source Generalist Robot Policy" (2024): https://arxiv.org/abs/2405.12213
+Black et al., "π0: A Vision-Language-Action Flow Model for General Robot Control" (2024): https://arxiv.org/abs/2410.24164
+NVIDIA, "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots" (2025): https://arxiv.org/abs/2503.14734
+Our video on DAgger and compounding error: https://youtu.be/6rqhPCyMdvI
+
+Chapters
+0:00 Robots that draw their moves
+0:52 Two good answers make one bad one
+1:32 Earlier workarounds
+2:02 How a diffusion model learns, and draws
+2:51 A plan drawn as one piece
+3:26 Re-planning, and speed
+4:05 Results on real robots
+4:51 The limits, and what came after
+
+Credits
+Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, Shuran Song (Columbia University, Toyota Research Institute, MIT), 2023
+Music: 'Unraveling' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Animation: made with manimgl, the engine behind 3Blue1Brown, and raenimgl
+
+Notes
+The T, the paths, the landscape and the charts are my own illustrations, not figures from the paper. The plans drawn out of noise are real DDIM samples from a toy mixture of demonstrated paths. Sections and tables refer to arXiv 2303.04137v5.
+- 46.9%: for each simulated task, the best Diffusion Policy variant against the best baseline, as a relative gain, averaged over Tables 1, 2 and 4 (App. B.2). 15 tasks from 4 benchmarks: Abstract.
+- The plan: 16 predicted steps, 8 carried out, 2 camera frames read (Tp, Ta, To in Table 7). 8 steps "optimal for most tasks" (Sec. 5.3, Fig. 5); 6 on the real Push-T.
+- Averaging, and modes drawn one step at a time flipping sides: Sec. 4.1, 4.3, Fig. 3.
+- Bins growing exponentially with dimension: Sec. 8. Seven numbers at ten bins each is my example; the robomimic actions have 7 numbers (Table 3).
+- Implicit behaviour cloning's success swinging during training: Sec. 4.4, Fig. 6.
+- Training: noise added at a random level, the network predicts it (Eq. 5). 100 denoising steps in training (Table 7). DDIM with 10 steps took 0.1 s on an RTX 3080 (Sec. 3.4); Table 7 lists 16 for the real tasks.
+- Camera features computed once per decision, not per denoising step (Sec. 1, 2.3).
+- Real Push-T: 20 tries each. Diffusion Policy 95%, best LSTM-GMM 20%, IBC 0% (Table 6). Success: overlap above the worst demonstration's.
+- Perturbations, including "This novel behavior was never demonstrated": Fig. 8.
+- Mug flipping 90% of 20, LSTM-GMM failed to grasp every time (Sec. 6.2). Sauce: pouring 0.74 vs a person's 0.79, spreading 0.77 vs 0.79; LSTM-GMM 0% on both (Fig. 10).
+- Two arms: egg beater 55%, mat 75%, shirt 75%, 20 tries each, "without hyperparameter tuning" (Sec. 7).
+- ACT (Zhao et al.) was posted in April 2023, weeks after this paper. UMI: "we use Diffusion Policy for all of our experiments". Octo: a diffusion action head. π0: "flow matching (a variant of diffusion)". GR00T N1: a diffusion transformer trained with flow matching.
