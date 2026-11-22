@@ -25,3 +25,6 @@ say-*.mp3
 
 # Plain-text script for pasting into a voice tool, remade by `narrate script --save`
 script/
+
+# Joined Duet videos collected for watching, remade by rendering
+src/Duet/watch/
